@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaixoTut AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <aside id="menu-lateral">
+
+        <button id="nova-conversa"><i class="fa-solid fa-plus"></i> Nova Conversa</button>
+
+        <button id="historico"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</button>
+
+        <button id="login"><i class="fa-solid fa-user"></i> Login</button>
+
+    </aside>
+
+
+    <section id="tela-inicial">
+
+        <h1 id="nome">BaixoTut AI.</h1>
+
+        <p id="frase">Vamos construir sua próxima linha de baixo juntos.</p>
+
+        <div class="campo-mensagem">
+
+            <textarea id="pergunta-inicial"
+                placeholder="Pergunte sobre escalas, técnicas, ritmos ou teoria..."></textarea>
+
+            <button id="enviar-inicial"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+
+            
+        </div>
+
+    </section>
+
+
+    
+    <section id="tela-chat">
+
+        <header id="cabecalho-chat">
+            <h2 id="n2">BaixoTut AI.</h2>
+            
+        </header>
+
+        <div id="area-conversa">
+
+            <div class="mensagem-bot">
+                <p>Olá! Sou o BaixoTut AI. Como posso ajudar você a aprender contrabaixo?</p>
+            </div>
+
+        </div>
+
+        <div class="campo-mensagem">
+
+            <textarea id="pergunta-chat"
+                placeholder="Escreva sua pergunta sobre contrabaixo..."></textarea>
+
+            <button id="enviar-chat"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+        </div>
+
+    </section>
+
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

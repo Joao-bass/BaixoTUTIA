@@ -1,0 +1,179 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    min-height: 100vh;
+    background-color: #ffffff;
+}
+
+
+#menu-lateral {
+    display: flex;
+    flex-direction: column;
+    width: clamp(180px, 25vw, 370px);
+    flex-shrink: 0;
+    min-height: 100vh;
+    padding: 80px 22px;
+    gap: 40px;
+    background-color: #e3edf6;
+    border-radius: 40px;
+}
+
+#menu-lateral button {
+    padding: 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #d1e4fa;
+    color: #2468c9;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#login {
+    margin-top: auto;
+}
+
+#login {
+    margin-top: auto;
+    align-self: center;
+    background-color: #2468c9;
+    color: white;
+    padding: 12px;
+    font-size: 15px;
+}
+
+#tela-inicial,
+#tela-chat {
+    flex: 1;
+    padding: 60px;
+    position: relative;
+}
+
+
+#tela-chat {
+    display: block;
+}
+
+
+
+#nome {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    text-shadow: 3px 3px 5px #2468c9;
+    font-size: clamp(40px, 6vw, 90px);
+    font-weight: bold;
+    color: #202b3c;
+    margin-top: 130px;
+    margin-bottom: 1px;
+}
+
+
+#frase {
+    font-family: Arial, sans-serif;
+    text-shadow: 1px 1px 3px #2468c9;
+    font-size: 25px;
+    color: #78899f;
+}
+
+
+.campo-mensagem {
+    position: absolute;
+    top: 75%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(600px, 90%);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 2px solid #d1e4fa;
+    border-radius: 20px;
+    padding: 10px;
+    gap: 10px;
+}
+#pergunta-chat,
+#pergunta-inicial {
+    flex: 1;
+    height: 100%;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    padding: 15px;
+}
+
+#enviar-chat,
+#enviar-inicial {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 15px;
+    background-color: #2468c9;
+    color: white;
+    cursor: pointer;
+}
+
+
+#tela-inicial {
+    background: url("../assets/fundo1.jpg");
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    
+}
+
+#cabecalho-chat {
+    border-bottom: 2px solid #d1e4fa;
+    padding-bottom: 20px;
+}
+
+#cabecalho-chat h2 {
+    color: #202b3c;
+    font-size: 28px;
+}
+
+#cabecalho-chat p {
+    color: #78899f;
+    margin-top: 5px;
+}
+
+#area-conversa {
+    padding: 30px;
+}
+
+.mensagem-bot {
+    background-color: #e3edf6;
+    color: #202b3c;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 70%;
+}
+
+#tela-chat {
+    display: block;
+    position: relative;
+    isolation: isolate;
+}
+
+#tela-chat::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../assets/fundo1.jpg");
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    opacity: 0.5;
+    z-index: -1;
+}
+
+#n2 {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    text-shadow: 3px 3px 5px #2468c9;
+    color: #202b3c;
+}
