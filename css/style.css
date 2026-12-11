@@ -56,12 +56,6 @@ body {
 }
 
 
-#tela-chat {
-    display: block;
-}
-
-
-
 #nome {
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     text-shadow: 3px 3px 5px #2468c9;
@@ -143,7 +137,9 @@ body {
 }
 
 #area-conversa {
+    height: calc(100% - 180px);
     padding: 30px;
+    overflow-y: auto;
 }
 
 .mensagem-bot {
@@ -155,9 +151,11 @@ body {
 }
 
 #tela-chat {
-    display: block;
+    display: none;
     position: relative;
     isolation: isolate;
+    height: 100vh;
+    overflow: hidden;
 }
 
 #tela-chat::before {
@@ -176,4 +174,37 @@ body {
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     text-shadow: 3px 3px 5px #2468c9;
     color: #202b3c;
+}
+
+.mensagem-aluno {
+    background-color: #d1e4fa;
+    color: #202b3c;
+    padding: 15px 20px;
+    border-radius: 15px;
+    width: fit-content;
+    max-width: 70%;
+    margin-right: auto;
+    margin-bottom: 15px;
+}
+
+.mensagem-bot {
+    background-color: #e3edf6;
+    color: #202b3c;
+    padding: 15px 20px;
+    border-radius: 15px;
+    width: fit-content;
+    max-width: 70%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 15px;
+}
+
+#lista-historico {
+    display: none;
+}
+
+#tela-chat .campo-mensagem {
+    top: auto;
+    bottom: 30px;
+    left: 30%;
 }
