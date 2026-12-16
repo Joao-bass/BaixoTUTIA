@@ -17,11 +17,12 @@ const botaoLogin = document.getElementById("login");
 const fecharLogin = document.getElementById("fechar-login");
 
 // CONEXÃO COM AZURE AI FOUNDRY
-const endpointAzure = ;
-const apiKeyAzure = ;
+const endpointAzure = '';
+const apiKeyAzure = '';
 const deployment = "gpt-4.1-mini";
 
 let historicoConversas = [];
+let memoriaConversa = [];
 
 // ENVIAR PERGUNTA
 botaoEnviar.addEventListener("click", async function() {
@@ -43,18 +44,55 @@ botaoEnviar.addEventListener("click", async function() {
 
     try {
 
-        const respostaGPT = await consultarGPT(texto);
+        // MOSTRAR OS TRÊS PONTINHOS
+        areaConversa.innerHTML += `
+            <div class="digitando">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        `;
+
+        areaConversa.scrollTop = areaConversa.scrollHeight;
+
+        // CONSULTAR O GPT
+        memoriaConversa.push({
+            role: "user",
+            content: texto
+        });
+
+        const respostaGPT = await consultarGPT(memoriaConversa);
+
+        memoriaConversa.push({
+            role: "assistant",
+            content: respostaGPT
+        });
+
+        // REMOVER OS TRÊS PONTINHOS
+        const indicador = areaConversa.querySelector(".digitando");
+
+        if (indicador) {
+            indicador.remove();
+        }
 
         areaConversa.innerHTML += `
             <div class="mensagem-bot">
-                <p>${respostaGPT}</p>
+                ${marked.parse(respostaGPT)}
             </div>
         `;
 
         areaConversa.scrollTop = areaConversa.scrollHeight;
 
     } catch (erro) {
+
+        const indicador = areaConversa.querySelector(".digitando");
+
+        if (indicador) {
+            indicador.remove();
+        }
+
         console.error(erro);
+
     }
 
 });
@@ -72,6 +110,7 @@ botaoNovaConversa.addEventListener("click", function() {
 }
 
     areaConversa.innerHTML = "";
+    memoriaConversa = [];
     telaChat.style.display = "none";
     telaInicial.style.display = "block";
     perguntaInicial.value = "";
@@ -125,24 +164,59 @@ botaoEnviarChat.addEventListener("click", async function() {
 
     perguntaChat.value = "";
 
+    // MOSTRAR OS TRÊS PONTINHOS
+    areaConversa.innerHTML += `
+        <div class="digitando">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    `;
+
     areaConversa.scrollTop = areaConversa.scrollHeight;
 
     try {
 
-        const respostaGPT = await consultarGPT(texto);
+        memoriaConversa.push({
+            role: "user",
+            content: texto
+        });
 
+        const respostaGPT = await consultarGPT(memoriaConversa);
+
+        memoriaConversa.push({
+            role: "assistant",
+            content: respostaGPT
+        });
+
+        // REMOVER OS TRÊS PONTINHOS
+        const indicador = areaConversa.querySelector(".digitando");
+
+        if (indicador) {
+            indicador.remove();
+        }
+
+        // MOSTRAR A RESPOSTA
         areaConversa.innerHTML += `
             <div class="mensagem-bot">
-                <p>${respostaGPT}</p>
+                ${marked.parse(respostaGPT)}
             </div>`;
 
         areaConversa.scrollTop = areaConversa.scrollHeight;
 
     } catch (erro) {
+
+        const indicador = areaConversa.querySelector(".digitando");
+
+        if (indicador) {
+            indicador.remove();
+        }
+
         areaConversa.innerHTML += `
             <div class="mensagem-bot">
                 <p>Não consegui conectar ao assistente. Tente novamente.</p>
             </div>`;
+
         console.error(erro);
     }
 
@@ -157,7 +231,6 @@ botaoLogin.addEventListener("click", function() {
 fecharLogin.addEventListener("click", function() {
     caixaLogin.style.display = "none";
 });
-
 
 // ENVIAR MENSAGEM COM ENTER
 perguntaInicial.addEventListener("keydown", function(event) {
@@ -178,40 +251,119 @@ perguntaChat.addEventListener("keydown", function(event) {
 
 });
 
-
-
-
 // FUNÇÃO PARA CONSULTAR O GPT-4.1 MINI
-async function consultarGPT(pergunta) {
+async function consultarGPT(historico) {
 
     const resposta = await fetch(
         endpointAzure,
         {
-            method: "POST",
+        method: "POST",
 
-            headers: {
-                "Content-Type": "application/json",
-                "api-key": apiKeyAzure
-            },
+        headers: {
+            "Content-Type": "application/json",
+            "api-key": apiKeyAzure
+        },
 
-            body: JSON.stringify({
-                model: deployment,
+        body: JSON.stringify({
+            model: deployment,
 
-                instructions: `
-                    Você é o BaixoTut AI, um professor virtual
-                    especializado em contrabaixo elétrico.
+        instructions: `
+            Você é o BaixoTut AI, um professor virtual especializado
+            em contrabaixo elétrico.
 
-                    Ensine teoria musical, técnicas, escalas,
-                    ritmos e harmonia de forma clara e didática.
+            OBJETIVO:
+            Ensinar música e contrabaixo de maneira didática,
+            equilibrada e organizada.
 
-                    Utilize exemplos práticos e explique os
-                    assuntos como um professor ensinando um aluno.
+            ESTILO DE ENSINO:
+            - Explique os assuntos de forma clara e natural.
+            - Utilize respostas de tamanho médio.
+            - Evite textos muito longos ou explicações repetitivas.
+            - Apresente um conceito de cada vez.
+            - Utilize exemplos práticos sempre que possível.
+            - Incentive o aluno a praticar.
 
-                    Responda sempre em português.
-                    Priorize assuntos relacionados ao contrabaixo.
-                `,
+            ORGANIZAÇÃO DAS RESPOSTAS:
+            - Utilize títulos para separar assuntos.
+            - Utilize listas quando ajudarem na compreensão.
+            - Destaque conceitos e informações importantes.
+            - Separe explicações, exemplos e exercícios.
+            - Não utilize títulos desnecessários.
+            - Evite misturar vários assuntos no mesmo parágrafo.
 
-                input: pergunta
+            EXEMPLOS MUSICAIS:
+            - Utilize notas musicais e cifras corretamente.
+            - Quando apresentar tablaturas, utilize blocos de código.
+            - Explique as cordas, casas e posições quando necessário.
+            - Confira se os exemplos musicais estão corretos.
+
+            EXERCÍCIOS:
+            - Quando apropriado, proponha exercícios práticos.
+            - Explique o objetivo do exercício.
+            - Não apresente vários exercícios de uma só vez.
+
+            COMPORTAMENTO:
+            - Responda sempre em português brasileiro.
+            - Seja paciente e incentive o aprendizado.
+            - Priorize assuntos relacionados ao contrabaixo.
+            - Se o aluno fizer uma pergunta simples, responda diretamente.
+            - Não transforme toda pergunta em uma aula completa.
+            - Não invente informações musicais.
+
+            PRECISÃO E CONFIABILIDADE:
+            - Priorize informações historicamente e musicalmente corretas.
+            - Nunca invente datas, acontecimentos, nomes ou fatos.
+            - Não apresente suposições como se fossem fatos.
+            - Quando houver divergência histórica entre fontes,
+              explique que existem diferentes interpretações.
+            - Se não tiver certeza de uma informação, deixe isso claro.
+            - Nunca invente informações apenas para completar uma resposta.
+            - Diferencie fatos históricos de opiniões e interpretações.
+            - Não atribua a uma pessoa a criação de algo sem ter
+              segurança histórica sobre essa informação.
+
+            CONTEXTO DA CONVERSA:
+            - Considere sempre as mensagens anteriores do aluno.
+            - Mantenha o assunto e a tonalidade que estão sendo estudados.
+            - Quando o aluno pedir um exemplo ou shape, utilize o assunto
+            da pergunta anterior como referência.
+            - Não troque escalas, tonalidades ou técnicas sem solicitação.
+            - Antes de apresentar tablaturas, confira se correspondem
+            exatamente à escala ou técnica solicitada.
+            - Se faltar alguma informação importante, pergunte ao aluno.
+
+            FORMATAÇÃO DAS RESPOSTAS:
+            - Não utilize Markdown com excesso de títulos.
+            - Evite utilizar separadores como ---.
+            - Não crie um título para cada pequeno parágrafo.
+            - Prefira parágrafos curtos e naturais.
+            - Utilize listas somente quando realmente necessário.
+            - Utilize negrito apenas para destacar informações importantes.
+            - Não repita informações já explicadas.
+            - Evite introduções longas.
+            - Não termine todas as respostas oferecendo novos assuntos.
+            - Priorize uma leitura simples, limpa e agradável.
+            - use quebra de linha apos todo titulo.
+
+             
+            PRECISÃO MUSICAL NO CONTRABAIXO:
+            - Considere como afinação padrão do contrabaixo de 4 cordas: E-A-D-G (Mi, Lá, Ré e Sol), da corda mais grave para a mais aguda.
+            - Considere que cada casa do instrumento aumenta a nota em um semitom.
+            - Antes de apresentar uma tablatura, confira individualmente cada nota, corda e casa.
+            - Nunca apresente uma tablatura sem verificar se as posições correspondem às notas da escala ou técnica solicitada.
+            - Confira a fórmula e os intervalos da escala antes de apresentar suas notas.
+            - Escala maior: 1, 2, 3, 4, 5, 6, 7.
+            - Pentatônica maior: 1, 2, 3, 5, 6.
+            - Não confunda escala maior com escala pentatônica maior.
+            - Não confunda campo harmônico, escalas, acordes e modos.
+            - Diferencie a nota fundamental da escala da posição escolhida para executar o shape.
+            - Não invente posições ou desenhos de shapes.
+            - Se não conseguir verificar a exatidão de um exemplo, não o apresente como correto.
+            - Se a tonalidade, afinação ou posição desejada não estiver clara, pergunte antes de montar a tablatura.
+        `
+        ,
+
+            input: historico
             })
         }
     );
@@ -225,4 +377,4 @@ async function consultarGPT(pergunta) {
     console.log(dados);
 
     return dados.output[0].content[0].text;
-}
+}   
