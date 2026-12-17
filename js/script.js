@@ -4,6 +4,7 @@ const telaChat = document.getElementById("tela-chat");
 const botaoEnviar = document.getElementById("enviar-inicial");
 const botaoNovaConversa = document.getElementById("nova-conversa");
 const botaoHistorico = document.getElementById("historico");
+const botaoLimparHistorico = document.getElementById("limpar-historico");
 
 const perguntaInicial = document.getElementById("pergunta-inicial");
 const areaConversa = document.getElementById("area-conversa");
@@ -15,14 +16,71 @@ const perguntaChat = document.getElementById("pergunta-chat");
 const caixaLogin = document.getElementById("caixa-login");
 const botaoLogin = document.getElementById("login");
 const fecharLogin = document.getElementById("fechar-login");
+const botaoEntrar = document.getElementById("entrar");
+const botaoRemover = document.getElementById("sair-e-remover");
+
+const botaoMicrofone = document.getElementById("microfone-inicial");
+const ReconhecimentoVoz = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+const reconhecimento = ReconhecimentoVoz ? new ReconhecimentoVoz() : null;
+
+if (reconhecimento) {
+
+    reconhecimento.lang = "pt-BR";
+    reconhecimento.interimResults = false;
+    reconhecimento.maxAlternatives = 1;
+
+    botaoMicrofone.addEventListener("click", function() {
+        reconhecimento.start();
+    });
+
+    reconhecimento.onresult = function(event) {
+        const texto = event.results[0][0].transcript;
+        perguntaInicial.value = texto;
+    };
+
+}
+
+if (!ReconhecimentoVoz) {
+    mostrarNotificacao("Seu navegador não suporta reconhecimento de voz.");
+}
 
 // CONEXÃO COM AZURE AI FOUNDRY
-const endpointAzure = '';
-const apiKeyAzure = '';
+let endpointAzure = '';
+let apiKeyAzure = '';
 const deployment = "gpt-4.1-mini";
 
 let historicoConversas = [];
 let memoriaConversa = [];
+
+
+botaoRemover.addEventListener("click", function() {
+
+    endpointAzure = '';
+    apiKeyAzure = '';
+
+    document.getElementById("endpoint").value = '';
+    document.getElementById("api-key").value = '';
+
+    caixaLogin.style.display = "none";
+
+    mostrarNotificacao("Informações removidas com sucesso!");
+
+});
+
+// MOSTRAR NOTIFICAÇÃO
+function mostrarNotificacao(mensagem) {
+
+    const notificacao = document.getElementById("notificacao");
+
+    notificacao.textContent = mensagem;
+    notificacao.classList.add("visivel");
+
+    setTimeout(function() {
+        notificacao.classList.remove("visivel");
+    }, 3000);
+
+}
 
 // ENVIAR PERGUNTA
 botaoEnviar.addEventListener("click", async function() {
@@ -76,10 +134,17 @@ botaoEnviar.addEventListener("click", async function() {
         }
 
         areaConversa.innerHTML += `
-            <div class="mensagem-bot">
-                ${marked.parse(respostaGPT)}
-            </div>
-        `;
+    <div class="mensagem-bot">
+        ${marked.parse(respostaGPT)}
+        <button class="botao-audio" type="button">🔊 Ouvir</button>
+    </div>
+    `;
+
+        const ultimaMensagemBot = areaConversa.querySelector(".mensagem-bot:last-child");
+
+        ultimaMensagemBot.querySelector(".botao-audio").addEventListener("click", function() {
+            falarTexto(respostaGPT, this);
+        });
 
         areaConversa.scrollTop = areaConversa.scrollHeight;
 
@@ -121,10 +186,12 @@ botaoHistorico.addEventListener("click", function() {
 
     if (listaHistorico.style.display === "block") {
         listaHistorico.style.display = "none";
+        botaoLimparHistorico.style.display = "none";
         return;
     }
 
     listaHistorico.style.display = "block";
+    botaoLimparHistorico.style.display = "block";
     listaHistorico.innerHTML = "";
 
     historicoConversas.forEach(function(conversa) {
@@ -147,6 +214,17 @@ botaoHistorico.addEventListener("click", function() {
 
         listaHistorico.appendChild(botao);
     });
+
+});
+
+botaoLimparHistorico.addEventListener("click", function() {
+
+    historicoConversas = [];
+    listaHistorico.innerHTML = "";
+
+    botaoLimparHistorico.style.display = "none";
+
+    mostrarNotificacao("Histórico apagado!");
 
 });
 
@@ -200,7 +278,14 @@ botaoEnviarChat.addEventListener("click", async function() {
         areaConversa.innerHTML += `
             <div class="mensagem-bot">
                 ${marked.parse(respostaGPT)}
-            </div>`;
+                <button class="botao-audio" type="button">🔊 Ouvir</button>
+        </div>`;
+
+    const ultimaMensagemBot = areaConversa.querySelector(".mensagem-bot:last-child");
+
+    ultimaMensagemBot.querySelector(".botao-audio").addEventListener("click", function() {
+        falarTexto(respostaGPT, this);
+    });
 
         areaConversa.scrollTop = areaConversa.scrollHeight;
 
@@ -230,6 +315,23 @@ botaoLogin.addEventListener("click", function() {
 // FECHAR A CAIXA DE LOGIN
 fecharLogin.addEventListener("click", function() {
     caixaLogin.style.display = "none";
+});
+
+// CONFIGURAR API PELO LOGIN
+botaoEntrar.addEventListener("click", function() {
+
+    endpointAzure = document.getElementById("endpoint").value.trim();
+    apiKeyAzure = document.getElementById("api-key").value.trim();
+
+    if (!endpointAzure || !apiKeyAzure) {
+        alert("Preencha o Endpoint e a API Key.");
+        return;
+    }
+
+    caixaLogin.style.display = "none";
+
+    mostrarNotificacao("Configuração realizada com sucesso!");
+
 });
 
 // ENVIAR MENSAGEM COM ENTER
@@ -377,4 +479,40 @@ async function consultarGPT(historico) {
     console.log(dados);
 
     return dados.output[0].content[0].text;
-}   
+} 
+
+let audioTocando = false;
+
+function falarTexto(texto, botao) {
+
+    if (!audioTocando) {
+
+        window.speechSynthesis.cancel();
+
+        const textoLimpo = new DOMParser()
+            .parseFromString(marked.parse(texto), "text/html")
+            .body.textContent;
+
+        const fala = new SpeechSynthesisUtterance(textoLimpo);
+
+        fala.lang = "pt-BR";
+        fala.rate = 1;
+
+        fala.onend = function() {
+            audioTocando = false;
+            botao.textContent = "🔊 Ouvir";
+        };
+
+        audioTocando = true;
+        botao.textContent = "⏹ Parar";
+
+        window.speechSynthesis.speak(fala);
+
+    } else {
+
+        window.speechSynthesis.cancel();
+
+        audioTocando = false;
+        botao.textContent = "🔊 Ouvir";
+    }
+}

@@ -35,9 +35,6 @@ body {
     cursor: pointer;
 }
 
-#login {
-    margin-top: auto;
-}
 
 #login {
     margin-top: auto;
@@ -142,13 +139,6 @@ body {
     overflow-y: auto;
 }
 
-.mensagem-bot {
-    background-color: #e3edf6;
-    color: #202b3c;
-    padding: 20px;
-    border-radius: 15px;
-    max-width: 70%;
-}
 
 #tela-chat {
     display: none;
@@ -242,7 +232,9 @@ body {
     border: none;
     border-radius: 10px;
     cursor: pointer;
+    transition: 0.3s ease;
 }
+
 
 #fechar-login {
     align-self: flex-end;
@@ -278,6 +270,91 @@ body {
     animation-delay: 0.4s;
 }
 
+
+#notificacao {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #26364a;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: 0.3s;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+#notificacao.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#sair-e-remover {
+    background-color: #f8e5e5;
+    color: #a94442;
+    border: 1px solid #e8caca;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#entrar,
+#sair-e-remover,
+#enviar-chat,
+#enviar-inicial,
+#menu-lateral button {
+    transition: 0.3s ease;
+}
+
+#entrar:hover,
+#sair-e-remover:hover,
+#enviar-chat:hover,
+#enviar-inicial:hover,
+#menu-lateral button:hover {
+    filter: brightness(1.15);
+}
+
+.botao-audio {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 15px;
+    padding: 9px 15px;
+    background-color: #d1e4fa;
+    color: #2468c9;
+    border: 1px solid #b8d4f2;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.botao-audio:hover {
+    filter: brightness(1.15);
+}
+
+#menu-lateral #limpar-historico {
+    padding: 8px 10px;
+    font-size: 13px;
+    border-radius: 10px;
+    background-color: #f8e5e5;
+    color: #a94442;
+    width: fit-content;
+    align-self: center;
+}
+
+#microfone-inicial {
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background-color: #d1e4fa;
+    color: #2468c9;
+    font-size: 18px;
+    cursor: pointer;
+}
 @keyframes pulsar {
     0%, 60%, 100% {
         opacity: 0.3;

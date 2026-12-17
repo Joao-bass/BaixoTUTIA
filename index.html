@@ -20,7 +20,12 @@
         <button id="historico"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</button>
         <div id="lista-historico"></div>
 
+        <button id="limpar-historico" style="display: none;">
+                <i class="fa-solid fa-trash"></i> Limpar histórico</button>
+
         <button id="login"><i class="fa-solid fa-user"></i> Login</button>
+
+        
 
     </aside>
 
@@ -35,7 +40,8 @@
 
             <textarea id="pergunta-inicial"
                 placeholder="Pergunte sobre escalas, técnicas, ritmos ou teoria..."></textarea>
-
+            <button id="microfone-inicial" title="Falar">
+                    <i class="fa-solid fa-microphone"></i></button>
             <button id="enviar-inicial"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
 
             
@@ -73,17 +79,19 @@
 
             <h2>Entrar no BaixoTut AI</h2>
 
-            <input type="email" id="email" placeholder="Seu e-mail">
+            <input type="text" id="endpoint" placeholder="Endpoint da Azure">
 
-            <input type="password" id="senha" placeholder="Sua senha">
+            <input type="password" id="api-key" placeholder="Sua API Key">
 
             <button id="entrar">Entrar</button>
+
+            <button id="sair-e-remover">Remover informacoes e sair</button>
         </div>
     </div>
 
     <script src="js/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
+    <div id="notificacao"></div>
 </body>
 
 </html>
