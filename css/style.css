@@ -345,7 +345,7 @@ body {
     width: fit-content;
     align-self: center;
 }
-
+#microfone-chat,
 #microfone-inicial {
     padding: 15px;
     border: none;
@@ -354,6 +354,13 @@ body {
     color: #2468c9;
     font-size: 18px;
     cursor: pointer;
+}
+
+#microfone-chat.gravando,
+#microfone-inicial.gravando {
+    background-color: #e74c3c;
+    color: white;
+    border-color: #c0392b;
 }
 @keyframes pulsar {
     0%, 60%, 100% {

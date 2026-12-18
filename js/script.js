@@ -20,6 +20,7 @@ const botaoEntrar = document.getElementById("entrar");
 const botaoRemover = document.getElementById("sair-e-remover");
 
 const botaoMicrofone = document.getElementById("microfone-inicial");
+const botaoMicrofoneChat = document.getElementById("microfone-chat");
 const ReconhecimentoVoz = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 const reconhecimento = ReconhecimentoVoz ? new ReconhecimentoVoz() : null;
@@ -31,12 +32,28 @@ if (reconhecimento) {
     reconhecimento.maxAlternatives = 1;
 
     botaoMicrofone.addEventListener("click", function() {
+        reconhecimento.campoDestino = perguntaInicial;
+        reconhecimento.botaoAtivo = botaoMicrofone;
         reconhecimento.start();
     });
 
+    botaoMicrofoneChat.addEventListener("click", function() {
+        reconhecimento.campoDestino = perguntaChat;
+        reconhecimento.botaoAtivo = botaoMicrofoneChat;
+        reconhecimento.start();
+    });
+
+    reconhecimento.onstart = function() {
+        reconhecimento.botaoAtivo.classList.add("gravando");
+    };
+
     reconhecimento.onresult = function(event) {
         const texto = event.results[0][0].transcript;
-        perguntaInicial.value = texto;
+        reconhecimento.campoDestino.value = texto;
+    };
+
+    reconhecimento.onend = function() {
+        reconhecimento.botaoAtivo.classList.remove("gravando");
     };
 
 }
