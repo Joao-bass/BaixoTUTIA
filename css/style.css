@@ -98,8 +98,16 @@ body {
     margin-top: 4px;
 }
 
-#lista-historico .item-historico {
+.item-historico-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     width: 100%;
+}
+
+#lista-historico .item-historico {
+    flex: 1;
+    min-width: 0;
     text-align: left;
     padding: 10px 12px;
     font-size: 13.5px;
@@ -112,6 +120,28 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
     display: block;
+}
+
+#menu-lateral .excluir-conversa {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    padding: 0;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid transparent;
+}
+
+#menu-lateral .excluir-conversa:hover {
+    background-color: var(--bg-danger-soft);
+    color: var(--text-danger);
+    border-color: var(--border-danger);
+    transform: none;
+    box-shadow: none;
 }
 
 #lista-historico .item-historico:hover {

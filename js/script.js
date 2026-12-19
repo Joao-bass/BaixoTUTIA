@@ -222,6 +222,50 @@ botaoNovaConversa.addEventListener("click", function() {
 });
 
 // HISTÓRICO: MOSTRAR, OCULTAR E ABRIR
+function renderizarHistorico() {
+    listaHistorico.innerHTML = "";
+
+    historicoConversas.forEach(function(conversa, indice) {
+        const wrapper = document.createElement("div");
+        wrapper.classList.add("item-historico-wrapper");
+
+        const botao = document.createElement("button");
+        botao.classList.add("item-historico");
+        botao.textContent = conversa.titulo;
+
+        botao.addEventListener("click", function() {
+            areaConversa.innerHTML = conversa.mensagens;
+
+            telaInicial.style.display = "none";
+            telaChat.style.display = "block";
+
+            listaHistorico.style.display = "none";
+            areaConversa.scrollTop = areaConversa.scrollHeight;
+        });
+
+        const botaoExcluir = document.createElement("button");
+        botaoExcluir.type = "button";
+        botaoExcluir.classList.add("excluir-conversa");
+        botaoExcluir.title = "Excluir conversa";
+        botaoExcluir.setAttribute("aria-label", "Excluir conversa");
+        botaoExcluir.textContent = "✕";
+
+        botaoExcluir.addEventListener("click", function(event) {
+            event.stopPropagation();
+            historicoConversas.splice(indice, 1);
+            renderizarHistorico();
+
+            if (historicoConversas.length === 0) {
+                botaoLimparHistorico.style.display = "none";
+            }
+        });
+
+        wrapper.appendChild(botao);
+        wrapper.appendChild(botaoExcluir);
+        listaHistorico.appendChild(wrapper);
+    });
+}
+
 botaoHistorico.addEventListener("click", function() {
 
     if (listaHistorico.style.display === "block") {
@@ -231,29 +275,8 @@ botaoHistorico.addEventListener("click", function() {
     }
 
     listaHistorico.style.display = "block";
-    botaoLimparHistorico.style.display = "block";
-    listaHistorico.innerHTML = "";
-
-    historicoConversas.forEach(function(conversa) {
-
-        const botao = document.createElement("button");
-        botao.classList.add("item-historico");
-        botao.textContent = conversa.titulo;
-
-        botao.addEventListener("click", function() {
-
-            areaConversa.innerHTML = conversa.mensagens;
-
-            telaInicial.style.display = "none";
-            telaChat.style.display = "block";
-
-            listaHistorico.style.display = "none";
-            areaConversa.scrollTop = areaConversa.scrollHeight;
-
-        });
-
-        listaHistorico.appendChild(botao);
-    });
+    botaoLimparHistorico.style.display = historicoConversas.length > 0 ? "block" : "none";
+    renderizarHistorico();
 
 });
 
