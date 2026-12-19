@@ -65,11 +65,34 @@ if (!ReconhecimentoVoz) {
 // CONEXÃO COM AZURE AI FOUNDRY
 let endpointAzure = '';
 let apiKeyAzure = '';
-const deployment = "gpt-4.1-mini";
+let deployment = "";
+const configCarregada = carregarConfig();
+
+
 
 let historicoConversas = [];
 let memoriaConversa = [];
 
+async function carregarConfig() {
+    try {
+        const resposta = await fetch("config.json");
+
+        if (!resposta.ok) {
+            throw new Error("Não foi possível carregar config.json");
+        }
+
+        const config = await resposta.json();
+
+        endpointAzure = config.endpoint || '';
+        apiKeyAzure = config.apiKey || '';
+        deployment = config.deployment || "gpt-4.1-mini";
+        
+        console.log("Configuração carregada com sucesso.");
+
+    } catch (erro) {
+        console.error("Erro ao carregar configuração:", erro);
+    }
+}
 
 botaoRemover.addEventListener("click", function() {
 
@@ -339,9 +362,10 @@ botaoEntrar.addEventListener("click", function() {
 
     endpointAzure = document.getElementById("endpoint").value.trim();
     apiKeyAzure = document.getElementById("api-key").value.trim();
+    deployment = document.getElementById("deployment").value.trim();
 
-    if (!endpointAzure || !apiKeyAzure) {
-        alert("Preencha o Endpoint e a API Key.");
+    if (!endpointAzure || !apiKeyAzure || !deployment) {
+        alert("Preencha o Endpoint, a API Key e o Deployment.");
         return;
     }
 
@@ -373,9 +397,11 @@ perguntaChat.addEventListener("keydown", function(event) {
 // FUNÇÃO PARA CONSULTAR O GPT-4.1 MINI
 async function consultarGPT(historico) {
 
+    await configCarregada;
+
     const resposta = await fetch(
-        endpointAzure,
-        {
+        `${endpointAzure.replace(/\/$/, '')}/responses`,
+    {
         method: "POST",
 
         headers: {
@@ -500,25 +526,64 @@ async function consultarGPT(historico) {
 
 let audioTocando = false;
 
+function selecionarVozProfessor() {
+    const vozes = window.speechSynthesis.getVoices();
+    if (!vozes.length) return null;
+
+    const vozesPtBr = vozes.filter(v => v.lang && v.lang.toLowerCase().startsWith("pt-br"));
+    const candidatas = vozesPtBr.length ? vozesPtBr : vozes.filter(v => v.lang && v.lang.toLowerCase().startsWith("pt"));
+    if (!candidatas.length) return null;
+
+    const nomesMasculinos = ["antonio", "daniel", "fabio", "felipe", "ricardo", "henrique", "paulo", "tiago", "lucas", "male", "masculin"];
+    const vozMasculina = candidatas.find(v =>
+        nomesMasculinos.some(nome => v.name.toLowerCase().includes(nome))
+    );
+
+    return vozMasculina || candidatas[0];
+}
+
+function prepararTextoParaFala(texto) {
+    const doc = new DOMParser().parseFromString(marked.parse(texto), "text/html");
+
+    doc.querySelectorAll("pre").forEach(pre => {
+        pre.replaceWith(doc.createTextNode(" Confira a tablatura na tela. "));
+    });
+
+    doc.querySelectorAll("h1, h2, h3, h4, li, p").forEach(el => {
+        el.appendChild(doc.createTextNode(". "));
+    });
+
+    return (doc.body.textContent || "")
+        .replace(/\s+/g, " ")
+        .replace(/\.{2,}/g, ".")
+        .trim();
+}
+
 function falarTexto(texto, botao) {
 
     if (!audioTocando) {
 
         window.speechSynthesis.cancel();
 
-        const textoLimpo = new DOMParser()
-            .parseFromString(marked.parse(texto), "text/html")
-            .body.textContent;
-
+        const textoLimpo = prepararTextoParaFala(texto);
         const fala = new SpeechSynthesisUtterance(textoLimpo);
 
-        fala.lang = "pt-BR";
-        fala.rate = 1;
+        const vozSelecionada = selecionarVozProfessor();
+        if (vozSelecionada) {
+            fala.voice = vozSelecionada;
+        }
 
-        fala.onend = function() {
+        fala.lang = "pt-BR";
+        fala.rate = 0.95;
+        fala.pitch = 0.95;
+
+        const finalizarAudio = function() {
             audioTocando = false;
             botao.textContent = "🔊 Ouvir";
         };
+
+        fala.onend = finalizarAudio;
+        fala.onerror = finalizarAudio;
 
         audioTocando = true;
         botao.textContent = "⏹ Parar";

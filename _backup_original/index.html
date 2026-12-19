@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaixoTut AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <aside id="menu-lateral">
+
+        <button id="nova-conversa"><i class="fa-solid fa-plus"></i> Nova Conversa</button>
+
+        <button id="historico"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</button>
+        <div id="lista-historico"></div>
+
+        <button id="limpar-historico" style="display: none;">
+                <i class="fa-solid fa-trash"></i> Limpar histórico</button>
+
+        <button id="login"><i class="fa-solid fa-user"></i> Login</button>
+
+        
+
+    </aside>
+
+
+    <section id="tela-inicial">
+
+        <h1 id="nome">BaixoTut AI.</h1>
+
+        <p id="frase">Vamos construir sua próxima linha de baixo juntos.</p>
+
+        <div class="campo-mensagem">
+
+            <textarea id="pergunta-inicial"
+                placeholder="Pergunte sobre escalas, técnicas, ritmos ou teoria..."></textarea>
+
+            <button id="microfone-inicial" title="Falar">
+                    <i class="fa-solid fa-microphone"></i></button>
+
+            <button id="enviar-inicial"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+
+            
+        </div>
+
+    </section>
+
+
+    
+    <section id="tela-chat">
+
+        <header id="cabecalho-chat">
+            <h2 id="n2">BaixoTut AI.</h2>
+            
+        </header>
+
+        <div id="area-conversa">
+
+           
+        </div>
+
+        <div class="campo-mensagem">
+
+            <textarea id="pergunta-chat"
+                placeholder="Escreva sua pergunta sobre contrabaixo..."></textarea>
+            
+            <button id="microfone-chat" title="Falar">
+                        <i class="fa-solid fa-microphone"></i></button>
+
+            <button id="enviar-chat"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+        </div>
+
+    </section>
+
+    <div id="caixa-login">
+        <div class="conteudo-login">
+            <button id="fechar-login">✖</button>
+
+            <h2>Entrar no BaixoTut AI</h2>
+
+            <input type="text" id="endpoint" placeholder="Endpoint da Azure">
+
+            <input type="password" id="api-key" placeholder="Sua API Key">
+
+            <input type="text" id="deployment" placeholder="Nome do Deployment">
+
+            <button id="entrar">Entrar</button>
+
+            <button id="sair-e-remover">Remover informacoes e sair</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <div id="notificacao"></div>
+</body>
+
+</html>
