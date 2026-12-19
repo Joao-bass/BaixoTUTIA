@@ -1,4 +1,4 @@
-# 🎸 BaixoTut AI
+# 🎸 BaixoTut AI.
 
 Assistente virtual educacional especializado no ensino de **contrabaixo elétrico**, desenvolvido com HTML5, CSS3, JavaScript e integrado à **Azure AI Foundry**.
 
